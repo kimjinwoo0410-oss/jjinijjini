@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --bg: #fffaf3; --card: #ffffff; --ink: #2d2219; --sub: #85725f; --line: #f0e4d4; --line2: #e6d5bf;
+  --accent: #ff7a45; --accent-dark: #e8622d; --accent-soft: #fff0e6; --heart: #ff4d6d;
+  --r: 18px; --shadow: 0 1px 2px rgba(80, 50, 20, .06), 0 8px 24px rgba(80, 50, 20, .07);
+  --round: "Jua", "Pretendard Variable", sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
+  font: 15.5px/1.6 "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; word-break: keep-all;
+}
+a { color: inherit; text-decoration: none }
+button, input, textarea { font: inherit; color: inherit }
+[hidden] { display: none !important }
+svg { width: 20px; height: 20px; flex: none }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px }
+main { flex: 1; padding-bottom: 80px }
+.muted { color: var(--sub) } .small { font-size: 13px }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(255, 250, 243, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line) }
+.top-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--round); font-size: 26px; color: var(--accent); letter-spacing: -.5px }
+.brand .paw { width: 28px; height: 28px; transform: rotate(-12deg) }
+.top-actions { display: flex; align-items: center; gap: 12px }
+.admin-badge { font-size: 13px; color: var(--accent-dark); background: var(--accent-soft); padding: 5px 12px; border-radius: 99px; font-weight: 600 }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line2); background: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 700; font-size: 14.5px; cursor: pointer; transition: .15s }
+.btn:hover { border-color: var(--accent); color: var(--accent-dark) }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(255, 122, 69, .3) }
+.btn.primary:hover { background: var(--accent-dark); color: #fff }
+.btn.block { width: 100% }
+.btn:disabled { opacity: .6; cursor: wait }
+.btn svg { width: 18px; height: 18px }
+.link-btn { background: none; border: 0; padding: 0; color: var(--sub); cursor: pointer; font-size: inherit; text-decoration: underline; text-underline-offset: 2px }
+.link-btn:hover { color: var(--accent-dark) }
+.icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 0; background: none; border-radius: 50%; cursor: pointer; color: var(--ink); transition: .15s }
+.icon-btn:hover { background: var(--accent-soft) }
+.icon-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.icon-btn.like.on { color: var(--heart) } .icon-btn.like.on svg { fill: currentColor }
+.icon-btn.like.pop svg { animation: pop .35s ease }
+.icon-btn.danger:hover { color: #d63a3a; background: #ffecec }
+@keyframes pop { 50% { transform: scale(1.3) } }
+
+/* hero */
+.hero { text-align: center; padding: 48px 0 30px }
+.hero h1 { font-family: var(--round); font-weight: 400; font-size: clamp(34px, 6vw, 54px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -1px }
+.hero p { color: var(--sub); margin: 0 }
+
+/* feed */
+.feed-bar { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 18px; gap: 12px }
+.tabs { display: flex; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 4px }
+.tab { border: 0; background: none; padding: 7px 16px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--sub) }
+.tab.on { background: var(--ink); color: #fff }
+.total { color: var(--sub); font-size: 14px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px }
+.card { background: var(--card); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; animation: rise .35s ease both }
+.card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(80, 50, 20, .06), 0 14px 32px rgba(80, 50, 20, .12) }
+.card.broken { display: none }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } }
+.card-img { display: block; aspect-ratio: 1; background: var(--accent-soft); overflow: hidden }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s }
+.card:hover .card-img img { transform: scale(1.04) }
+.card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
+.cap { margin: 0; font-size: 14.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line }
+.card-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 13px; color: var(--sub) }
+.who { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.stats { display: flex; gap: 10px }
+.stats span { display: inline-flex; align-items: center; gap: 3px }
+.stats svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2 }
+.stats .on { color: var(--heart) } .stats .on svg { fill: currentColor }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #ffb38a, var(--accent)); color: #fff; display: inline-grid; place-items: center; font-weight: 700; font-size: 14px; flex: none }
+.avatar.sm { width: 30px; height: 30px; font-size: 12.5px } .avatar.xs { width: 22px; height: 22px; font-size: 11px }
+.empty { text-align: center; padding: 60px 20px; color: var(--sub); background: #fff; border: 2px dashed var(--line2); border-radius: var(--r) }
+.paw.big { width: 56px; height: 56px; color: var(--line2) }
+.empty p { margin: 12px 0 20px }
+.feed-status { text-align: center; color: var(--sub); font-size: 14px; min-height: 1.5em }
+#sentinel { height: 1px }
+
+/* dialogs */
+.dlg { border: 0; padding: 0; border-radius: 22px; background: var(--card); color: var(--ink); width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 30px 80px rgba(40, 20, 0, .3) }
+.dlg.small { width: min(400px, calc(100vw - 24px)) }
+.dlg::backdrop { background: rgba(35, 22, 10, .55); backdrop-filter: blur(3px) }
+.dlg[open] { animation: dlg-in .22s ease }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(12px) scale(.98) } }
+.dlg-body { padding: 18px 22px 22px }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px }
+.dlg-head h2 { margin: 0; font-family: var(--round); font-weight: 400; font-size: 24px }
+.drop { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px dashed var(--line2); border-radius: 16px; background: var(--bg); cursor: pointer; overflow: hidden; margin-bottom: 16px; transition: .15s }
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft) }
+.drop-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--sub); padding: 20px }
+.drop-empty svg { width: 44px; height: 44px; color: var(--accent) }
+.drop-empty b { color: var(--ink); font-size: 15px }
+.drop img { width: 100%; height: 100%; object-fit: contain; background: #2a2018 }
+.field { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 14px; position: relative }
+.field input, .field textarea { display: block; width: 100%; margin-top: 6px; border: 1px solid var(--line2); background: var(--bg); border-radius: 12px; padding: 11px 13px; font-weight: 400; outline: none; resize: vertical; transition: .15s }
+.field input:focus, .field textarea:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(255, 122, 69, .15) }
+.count { position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; color: var(--sub); font-weight: 400 }
+.form-msg { color: #d63a3a; font-size: 13.5px; margin: 10px 0 0; min-height: 1.3em; text-align: center }
+
+/* post detail (instagram style) */
+.post-dlg { width: min(1000px, calc(100vw - 32px)); height: min(680px, calc(100dvh - 32px)); max-height: none; overflow: hidden }
+#post-view { height: 100% }
+.pv { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); height: 100% }
+.pv-img { background: #1f1812; display: grid; place-items: center; min-height: 0 }
+.pv-img img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none }
+.pv-side { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line) }
+.pv-head { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 16px; border-bottom: 1px solid var(--line) }
+.pv-who { flex: 1; display: flex; flex-direction: column; line-height: 1.3; min-width: 0 }
+.pv-who small { color: var(--sub); font-size: 12px }
+.pv-scroll { flex: 1; overflow-y: auto; padding: 14px 16px; min-height: 0 }
+.pv-cap { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); white-space: pre-line; overflow-wrap: anywhere }
+.comments { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px }
+.comments li { display: flex; gap: 10px; align-items: flex-start }
+.comments li.muted { justify-content: center; text-align: center; padding: 20px 0; font-size: 14px }
+.c-main p { margin: 0; font-size: 14.5px; overflow-wrap: anywhere }
+.c-main b { margin-right: 4px }
+.c-main small { color: var(--sub); font-size: 12px }
+.pv-actions { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--line) }
+.likes { margin-left: auto; padding-right: 8px; font-size: 14px }
+.comment-form { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line) }
+.comment-form input { border: 0; outline: none; background: none; min-width: 0; padding: 8px 4px }
+#c-nick { width: 84px; flex: none; border-right: 1px solid var(--line); font-weight: 600; font-size: 14px }
+#c-body { flex: 1 }
+.post-btn { border: 0; background: none; color: var(--accent); font-weight: 700; cursor: pointer; padding: 8px 6px }
+.post-btn:disabled { opacity: .5 }
+.pv-loading, .pv-missing { height: 100%; display: grid; place-items: center; text-align: center; padding: 40px; min-height: 240px }
+.pv-missing p { margin: 0 0 16px; color: var(--sub) }
+.spinner { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line2); border-top-color: var(--accent); animation: spin .8s linear infinite; display: block }
+@keyframes spin { to { transform: rotate(360deg) } }
+
+/* fab, toast, footer */
+.fab { display: none; position: fixed; right: 18px; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; box-shadow: 0 8px 24px rgba(255, 122, 69, .45); cursor: pointer; z-index: 15; place-items: center }
+.fab svg { width: 26px; height: 26px }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 99px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 100 }
+.toast.show { opacity: 1; transform: translate(-50%, 0) }
+.toast.bad { background: #c0392b }
+.foot { border-top: 1px solid var(--line); padding: 22px 0; color: var(--sub); font-size: 13px }
+.foot-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+
+@media (max-width: 760px) {
+  .post-dlg { width: 100vw; height: 100dvh; max-width: 100vw; border-radius: 0; margin: 0 }
+  .pv { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) }
+  .pv-img { max-height: 52dvh }
+  .pv-img img { max-height: 52dvh }
+  .pv-side { border-left: 0 }
+  .pv-head { order: -1 }
+}
+@media (max-width: 600px) {
+  .top-actions .btn.primary { display: none }
+  .fab { display: grid }
+  .wrap { padding: 0 14px }
+  .hero { padding: 30px 0 20px }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px }
+  .card { border-radius: 14px }
+  .card-body { padding: 9px 10px 11px; gap: 6px }
+  .cap { font-size: 13.5px }
+  .stats { gap: 6px }
+  .who .avatar { display: none }
+}
